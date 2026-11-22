@@ -1800,7 +1800,28 @@ html.rl-lock,html.rl-lock body{overflow:hidden}
 .vb3{background:linear-gradient(135deg,#6d28d9,#312e81)}
 .vb4{background:radial-gradient(circle at 50% 30%,#fff7d6,#fde68a 60%,#f59e0b);color:#5a1d08}
 .vb4 p{text-shadow:none}
-.sp-a{display:flex;align-items:center;gap:6px;padding:10px 10px 4px}
+.sp-a{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:10px 8px 4px}
+.sp-a [data-cmn]:empty,.sp-a [data-jaiid]:empty{display:none}
+@media (max-width:420px){.sp-a button,.sp-a a{padding:8px 7px!important;font-size:13.5px!important}}
+.cm-modal{z-index:2147483600}
+@media (max-width:640px){.cm-modal{place-items:end center;padding:0}.cm-modal .cm-box{border-radius:22px 22px 0 0;max-height:88vh}}
+.cm-box{width:min(520px,100%);max-height:86vh;text-align:left;align-items:stretch;gap:10px;padding:18px 16px 14px}
+.cm-list{flex:1;min-height:140px;max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px}
+.cm-e{opacity:.75;text-align:center;margin:28px 0}
+.cm-i{display:flex;gap:10px;align-items:flex-start}
+.cm-av{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8a1c,#7c1d06);display:grid;place-items:center;font-weight:800;color:#fff}
+.cm-i>div:nth-child(2){flex:1;min-width:0}
+.cm-i b{color:#fdee6a;font-size:14px}.cm-i span{font-size:12px;opacity:.7}
+.cm-i p{margin:3px 0 0;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.cm-i button{border:0;background:transparent;cursor:pointer;font-size:16px;opacity:.75}
+.cm-form{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,210,130,.25);padding-top:10px}
+.cm-form input,.cm-form textarea{font:16px var(--font-body);padding:10px 12px;border-radius:12px;border:1px solid rgba(255,210,130,.35);background:rgba(255,255,255,.06);color:#fff;resize:none;width:100%;box-sizing:border-box}
+.cm-form input[hidden]{display:none}
+.cm-row{display:flex;gap:8px;align-items:flex-end}
+.cm-send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#ff8a1c;color:#3b0a0a;font-size:20px;cursor:pointer}
+.cm-send:disabled{opacity:.5}
+.cm-form small{color:#ffb4a0}.cm-form small:empty{display:none}
+.yt-pills button.on{background:#ffb020;color:#3b0a0a}
 .sp-a button,.sp-a a{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#f3e6d0;font:700 14.5px var(--font-body);padding:8px 10px;border-radius:999px;cursor:pointer;text-decoration:none}
 .sp-a button:hover,.sp-a a:hover{background:rgba(255,255,255,.08)}
 .sp-a .jai.on{color:#ffb020}
@@ -5187,7 +5208,7 @@ function ssCard(x,hl){const liked=RL.liked[x.id];let who,src="",media="";
   const own=x.src==="own";const n=ssJaiN(x)+(liked&&own&&!x._mine?0:0);
   const cap=x.vlog?[x.title,x.cap].filter(Boolean).join("\n"):(x.cap||"");
   return `<article class="sp${hl?" hl":""}" id="sp-${esc(x.id)}" data-sp="${esc(x.id)}"><div class="sp-h">${who}${src}</div>${media}
-    <div class="sp-a"><button type="button" class="jai${liked?" on":""}" data-spjai aria-label="${L("Jai","जय","જય")}">🙏 ${L("Jai","जय","જય")}${own&&n?` <span>${num(n)}</span>`:""}</button><button type="button" data-spshare>➦ ${L("Share","शेयर","શેર")}</button><button type="button" class="sp-st" data-story="post:${esc(x.id)}">${IG_ICON} ${L("Story","स्टोरी","સ્ટોરી")}</button>${x.kind==="photo"?`<button type="button" data-spsave aria-label="${L("Save","सेव","સેવ")}">⬇</button>`:""}${x.src==="yt"?`<a href="https://www.youtube.com/watch?v=${esc(x.yt)}" target="_blank" rel="noopener" class="sp-r">YouTube ↗</a>`:x.src==="ig"?`<a href="https://www.instagram.com/p/${esc(x.ig)}/" target="_blank" rel="noopener" class="sp-r">Instagram ↗</a>`:""}</div>
+    <div class="sp-a"><button type="button" class="jai${liked?" on":""}" data-spjai aria-label="${L("Jai","जय","જય")}">🙏 ${L("Jai","जय","જય")} <span data-jaiid="${esc(x.id)}" data-j0="${+x.jai||0}">${pmTxt(x.id,"jai",+x.jai||0)}</span></button><button type="button" data-cmopen="${esc(x.id)}">💬 ${L("Comment","टिप्पणी","કોમેન્ટ")} <span data-cmn="${esc(x.id)}">${pmTxt(x.id,"cm")}</span></button><button type="button" data-spshare>➦ ${L("Share","शेयर","શેર")}</button><button type="button" class="sp-st" data-story="post:${esc(x.id)}">${IG_ICON} ${L("Story","स्टोरी","સ્ટોરી")}</button>${x.kind==="photo"?`<button type="button" data-spsave aria-label="${L("Save","सेव","સેવ")}">⬇</button>`:""}${x.src==="yt"?`<a href="https://www.youtube.com/watch?v=${esc(x.yt)}" target="_blank" rel="noopener" class="sp-r">YouTube ↗</a>`:x.src==="ig"?`<a href="https://www.instagram.com/p/${esc(x.ig)}/" target="_blank" rel="noopener" class="sp-r">Instagram ↗</a>`:""}</div>
     ${cap&&x.src==="own"?`<div class="sp-c">${esc(cap)}</div>`:x.src!=="own"&&cap?`<div class="sp-c">${esc(cap.split("\n")[0])}</div>`:""}</article>`;}
 /* Jagatguru's daily vlog: the trust's vlog posts and the Vlog YouTube channel, day by day */
 function ssVlogs(){const own=(RL.admin||[]).filter(x=>x.vlog).map(x=>({id:x.id,day:x.vday||new Date(x.at||0).toISOString().slice(0,10),t:x.title||x.cap||"",thumb:x.kind==="vid"?x.poster:x.kind==="yt"?ytThumb(x.yt):ssThumb(x),href:x.kind==="yt"?"#watch-"+x.yt:"#reels-"+encodeURIComponent(x.id),cap:x.cap||"",src:"own"}));
@@ -5227,21 +5248,71 @@ function ytRender(){const H=document.getElementById("ytHome");if(!H||H.hidden&&!
 /* carousel slide photos are kept in the database; they load when the post comes on screen */
 const CARI={};async function carLoad(el){const ids=[...el.querySelectorAll("[data-ck]")].map(d=>d.dataset.ck).filter(k=>!CARI[k]);if(!ids.length)return;const db=await pubDB();if(!db)return;
   await Promise.all(ids.map(async k=>{try{const g=await db.doc("reelbin/"+k).get();const u=(g.data()||{}).d;if(u){CARI[k]=u;el.querySelectorAll(`[data-ck="${k}"]`).forEach(d=>{d.innerHTML=`<img src="${u}" alt="">`;});}}catch(e){}}));}
-function ssObserve(){if(SS.cio)SS.cio.disconnect();SS.cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){SS.cio.unobserve(e.target);carLoad(e.target);}}),{rootMargin:"300px"});document.querySelectorAll("#ytHome [data-carid]").forEach(c=>SS.cio.observe(c));
+function ssObserve(){pmStart();if(SS.cio)SS.cio.disconnect();SS.cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){SS.cio.unobserve(e.target);carLoad(e.target);}}),{rootMargin:"300px"});document.querySelectorAll("#ytHome [data-carid]").forEach(c=>SS.cio.observe(c));
   if(SS.io)SS.io.disconnect();SS.io=new IntersectionObserver(es=>{es.forEach(e=>{const b=e.target,v=b.querySelector("video");const x=(RL.admin||[]).find(y=>y.id===b.dataset.spv);if(!x)return;
     if(e.isIntersecting&&e.intersectionRatio>=.7){b._t=setTimeout(async()=>{const u=await vidURL(x);if(!u)return;if(v.getAttribute("src")!==u)v.src=u;v.play().then(()=>b.classList.add("playing")).catch(()=>{});},350);}
     else{clearTimeout(b._t);if(!v.paused)v.pause();b.classList.remove("playing");}});},{threshold:[0,.7]});
   document.querySelectorAll("#ytHome [data-spv]").forEach(b=>SS.io.observe(b));}
+/* Jai and comments, kept for every post and video (Satsang feed, reels, YouTube videos) */
+const PM={m:{},on:false,adm:false,sent:{},cur:"",off:null,list:null};
+try{PM.sent=JSON.parse(localStorage.getItem("jg-jai-sent")||"{}")||{};}catch(e){}
+const pmK=id=>String(id).replace(/[\/.#$\[\]]/g,"_").slice(0,140);
+const pmN=(id,f)=>+((PM.m[pmK(id)]||{})[f])||0;
+const pmTxt=(id,f,b)=>{const n=(b||0)+pmN(id,f);return n>0?num(n):"";};
+function pmPaint(){document.querySelectorAll("[data-jaiid]").forEach(s=>{s.textContent=pmTxt(s.dataset.jaiid,"jai",+s.dataset.j0||0);});
+  document.querySelectorAll("[data-cmn]").forEach(s=>{s.textContent=pmTxt(s.dataset.cmn,"cm");});}
+async function pmStart(){if(PM.on){requestAnimationFrame(pmPaint);return;}PM.on=true;const db=await pubDB();if(!db){PM.on=false;return;}
+  try{db.collection("postmeta").onSnapshot(q=>{q.docs.forEach(d=>{PM.m[d.id]={...(d.data()||{})};});pmPaint();},e=>console.log("[pm]",e));}catch(e){console.log("[pm]",e);}
+  try{if(FB_ON){const fb=await fbLoad();fb.auth().onAuthStateChanged(u=>{PM.adm=!!(u&&FB_ADMINS.includes((u.email||"").toLowerCase()));if(PM.cur)cmPaint();});}
+  else{const u=await claude.use("user");PM.adm=!!(u&&await u.canEdit());}}catch(e){}}
+async function pmInc(id,f,d){d=d||1;const k=pmK(id);const o=PM.m[k]||(PM.m[k]={});o[f]=Math.max(0,(+o[f]||0)+d);pmPaint();
+  try{const db=await pubDB();if(!db)return;
+    if(FB_ON){const fb=await fbLoad();await db.doc("postmeta/"+k).set({[f]:fb.firestore.FieldValue.increment(d)},{merge:true});}
+    else{const r=db.doc("postmeta/"+k);let c={};try{const g=await r.get();if(g.exists)c=g.data()||{};}catch(e){}await r.set({jai:+c.jai||0,cm:+c.cm||0,[f]:Math.max(0,(+c[f]||0)+d)});}}catch(e){console.log("[pm inc]",e);}}
+function pmJai(id){if(PM.sent[id])return;PM.sent[id]=1;try{localStorage.setItem("jg-jai-sent",JSON.stringify(PM.sent));}catch(e){}pmInc(id,"jai",1);}
+function cmEl(){let M=document.getElementById("cmModal");if(M)return M;
+  document.body.insertAdjacentHTML("beforeend",`<div class="st-modal cm-modal" id="cmModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle"><div class="st-box cm-box"><button type="button" class="st-x" data-cmx aria-label="Close">×</button><b id="cmTitle"></b><div class="cm-list" id="cmList"></div><form class="cm-form" id="cmForm"><input id="cmName" maxlength="40" autocomplete="name"><div class="cm-row"><textarea id="cmText" rows="2" maxlength="500"></textarea><button type="submit" class="cm-send" aria-label="Send">➤</button></div><small id="cmMsg"></small></form></div></div>`);
+  M=document.getElementById("cmModal");
+  M.addEventListener("click",async e=>{if(e.target===M||e.target.closest("[data-cmx]")){cmClose();return;}
+    const d=e.target.closest("[data-cmdel]");if(d&&PM.adm){d.disabled=true;try{const db=await pubDB();await db.doc("comments/"+d.dataset.cmdel).delete();PM.list=(PM.list||[]).filter(c=>c.id!==d.dataset.cmdel);cmPaint();pmInc(PM.cur,"cm",-1);}catch(err){console.log("[cm del]",err);d.disabled=false;}}});
+  M.querySelector("#cmForm").addEventListener("submit",cmSend);
+  M.querySelector("#cmText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();M.querySelector("#cmForm").requestSubmit();}});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!M.hidden)cmClose();});return M;}
+async function cmOpen(id){const M=cmEl();PM.cur=id;PM.list=null;pmStart();const u=ACC.get();
+  M.querySelector("#cmTitle").textContent="💬 "+L("Comments","टिप्पणियाँ","કોમેન્ટ");
+  const nm=M.querySelector("#cmName");nm.placeholder=L("Your name","आपका नाम","તમારું નામ");let ln="";try{ln=localStorage.getItem("jg-cm-name")||"";}catch(e){}nm.value=(u&&u.name)||ln;nm.hidden=!!(u&&u.name);
+  M.querySelector("#cmText").placeholder=L("Write a comment… Jai Shri Mamadev 🙏","टिप्पणी लिखें… जय श्री मामादेव 🙏","કોમેન્ટ લખો… જય શ્રી મામાદેવ 🙏");
+  M.querySelector("#cmMsg").textContent="";M.hidden=false;cmPaint();
+  if(PM.off){try{PM.off();}catch(e){}PM.off=null;}
+  const db=await pubDB();if(PM.cur!==id)return;if(!db){PM.list=[];cmPaint();return;}
+  const on=q=>{if(PM.cur!==id)return;PM.list=q.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.p===id).sort((a,b)=>(a.at||0)-(b.at||0));cmPaint();};
+  try{PM.off=(FB_ON?db.collection("comments").where("p","==",id):db.collection("comments")).onSnapshot(on,e=>{console.log("[cm]",e);if(PM.list===null){PM.list=[];cmPaint();}});}catch(e){console.log("[cm]",e);PM.list=[];cmPaint();}}
+function cmClose(){const M=document.getElementById("cmModal");if(M)M.hidden=true;PM.cur="";if(PM.off){try{PM.off();}catch(e){}PM.off=null;}}
+function cmPaint(){const B=document.getElementById("cmList");if(!B)return;const l=PM.list;
+  B.innerHTML=l===null?`<p class="cm-e">${L("Loading…","लोड हो रहा है…","લોડ થઈ રહ્યું છે…")}</p>`:!l.length?`<p class="cm-e">${L("No comments yet. Be the first to write 🙏","अभी कोई टिप्पणी नहीं। पहली आप लिखें 🙏","હજુ કોઈ કોમેન્ટ નથી. પહેલી તમે લખો 🙏")}</p>`
+    :l.map(c=>`<div class="cm-i"><div class="cm-av">${esc((String(c.n||"").trim().charAt(0)||"🙏").toUpperCase())}</div><div><b>${esc(c.n||L("Devotee","भक्त","ભક્ત"))}</b> <span>${c.c?esc(c.c)+" · ":""}${ytAgo(c.at||0)}</span><p>${esc(c.t||"")}</p></div>${PM.adm?`<button type="button" data-cmdel="${esc(c.id)}" aria-label="${L("Delete","हटाएँ","કાઢી નાખો")}">🗑</button>`:""}</div>`).join("");
+  B.scrollTop=B.scrollHeight;}
+async function cmSend(e){e.preventDefault();const M=document.getElementById("cmModal");const id=PM.cur;if(!id)return;
+  const tx=M.querySelector("#cmText"),nm=M.querySelector("#cmName"),msg=M.querySelector("#cmMsg"),b=M.querySelector(".cm-send");
+  const t=tx.value.trim().slice(0,500),u=ACC.get(),n=String((u&&u.name)||nm.value).trim().slice(0,40);
+  if(!n){msg.textContent=L("Please write your name.","कृपया अपना नाम लिखें।","કૃપા કરી તમારું નામ લખો.");nm.hidden=false;nm.focus();return;}if(!t){tx.focus();return;}
+  try{localStorage.setItem("jg-cm-name",n);}catch(err){}b.disabled=true;msg.textContent="";
+  try{const db=await pubDB();if(!db)throw new Error("no db");const c={p:id,n,c:String((u&&u.city)||"").slice(0,40),t,at:Date.now()};const r=await db.collection("comments").add(c);
+    tx.value="";if(PM.cur===id&&PM.list&&!PM.list.some(y=>y.id===r.id)){PM.list.push({id:r.id,...c});cmPaint();}pmInc(id,"cm",1);}
+  catch(err){console.log("[cm send]",err);msg.textContent=L("Could not send. Please try again.","भेज नहीं सके, फिर से कोशिश करें।","મોકલી શકાયું નહીં, ફરી પ્રયત્ન કરો.");}
+  b.disabled=false;}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-cmopen]");if(o){e.preventDefault();cmOpen(o.dataset.cmopen);return;}
+  const j=e.target.closest("[data-pmjai]");if(j){j.classList.add("on");pmJai(j.dataset.pmjai);}});
 async function ssJai(x){if(RL.liked[x.id])return;RL.liked[x.id]=1;try{localStorage.setItem("jg-rl-like",JSON.stringify(RL.liked));}catch(e){}
-  if(x.src!=="own"||!FB_ON)return;try{const fb=await fbLoad();await fb.firestore().doc("reels/"+x.id).update({jai:fb.firestore.FieldValue.increment(1)});}catch(e){console.log("[jai]",e);}}
+  pmJai(x.id);}
 function ytWatch(id){const W=document.getElementById("ytWatch");const ov=(RL.admin||[]).find(x=>x.yt===id);const v=YT.videos.find(x=>x.id===id)||{id,t:ov?(ov.title||ov.cap||""):"",v:0,at:ov?new Date(ov.at).toISOString():"",ch:ov&&ov.vlog?2:0,d:ov?(ov.cap||""):""};const c=ytCh(v.ch);
   const next=YT.videos.filter(x=>!x.s&&x.id!==id);const same=next.filter(x=>x.ch===v.ch),other=next.filter(x=>x.ch!==v.ch);
-  if(W.dataset.vid===id){return;}W.dataset.vid=id;
+  if(W.dataset.vid===id){return;}W.dataset.vid=id;setTimeout(pmStart,0);
   W.innerHTML=`<a class="yt-back" href="#reels">← ${L("All videos","सभी वीडियो","બધા વીડિયો")}</a><div class="yt-wgrid"><div>
     <div class="yt-player"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(v.t||"Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe></div>
     <h1 class="yt-wt">${esc(v.t)}</h1>
     <div class="yt-wrow"><div class="who"><img src="${ytAv(c)}" alt=""><div><b>${esc(c.name)}</b><span>${esc(c.handle||"")}</span></div><a class="yt-sub red" href="https://www.youtube.com/channel/${esc(c.id)}?sub_confirmation=1" target="_blank" rel="noopener">${L("Subscribe","सब्सक्राइब","સબ્સ્ક્રાઇબ")}</a></div>
-      <div class="yt-pills"><button type="button" data-ytshare="${esc(id)}">➦ ${L("Share","शेयर","શેર")}</button><button type="button" data-story="post:w-${esc(id)}">${IG_ICON} ${L("Story","स्टोरी","સ્ટોરી")}</button><a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">▶ YouTube</a></div></div>
+      <div class="yt-pills"><button type="button" data-pmjai="w-${esc(id)}" class="${PM.sent["w-"+id]||RL.liked["w-"+id]?"on":""}">🙏 ${L("Jai","जय","જય")} <span data-jaiid="w-${esc(id)}" data-j0="0">${pmTxt("w-"+id,"jai")}</span></button><button type="button" data-cmopen="w-${esc(id)}">💬 ${L("Comment","टिप्पणी","કોમેન્ટ")} <span data-cmn="w-${esc(id)}">${pmTxt("w-"+id,"cm")}</span></button><button type="button" data-ytshare="${esc(id)}">➦ ${L("Share","शेयर","શેર")}</button><button type="button" data-story="post:w-${esc(id)}">${IG_ICON} ${L("Story","स्टोरी","સ્ટોરી")}</button><a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">▶ YouTube</a></div></div>
     ${v.at?`<div class="yt-desc"><b>${ytViews(v.v)} · ${ytAgo(v.at)}</b>${esc(v.d||"")}</div>`:""}</div>
     <aside class="yt-next"><h3>${L("Up next","आगे देखें","આગળ જુઓ")}</h3>${[...same,...other].slice(0,20).map(x=>`<a class="yt-nx" href="#watch-${esc(x.id)}"><div class="th"><img src="${ytThumb(x.id)}" alt="" loading="lazy"></div><div><b>${esc(x.t)}</b><span>${esc(ytCh(x.ch).name)}</span><span>${ytViews(x.v)} · ${ytAgo(x.at)}</span></div></a>`).join("")}</aside></div>`;}
 function ytRoute(){const H=document.getElementById("ytHome"),W=document.getElementById("ytWatch");if(!H)return;const h=location.hash;if(!h.startsWith("#post-"))SS.pinned=null;else if(SS.pinned!==decodeURIComponent(h.slice(6)))SS.tab="feed";
@@ -5257,7 +5328,7 @@ function ytRoute(){const H=document.getElementById("ytHome"),W=document.getEleme
     if(e.target.closest("[data-ssmore]")){SS.more=(SS.more||40)+40;ytRender();return;}
     const cn=e.target.closest("[data-cnav]");if(cn){const c=cn.parentElement.querySelector("[data-car]");c.scrollBy({left:c.clientWidth*(+cn.dataset.cnav),behavior:"smooth"});return;}
     const card=e.target.closest("[data-sp]");const x=card&&ssAll().find(y=>y.id===card.dataset.sp);
-    if(x&&e.target.closest("[data-spjai]")){const b=e.target.closest("[data-spjai]");if(!RL.liked[x.id]){b.classList.add("on","pop");const sp=b.querySelector("span");if(x.src==="own"){if(sp)sp.textContent=num((x.jai||0)+1);else b.insertAdjacentHTML("beforeend",` <span>${num((x.jai||0)+1)}</span>`);}ssJai(x);}return;}
+    if(x&&e.target.closest("[data-spjai]")){const b=e.target.closest("[data-spjai]");if(!RL.liked[x.id]){b.classList.add("on","pop");ssJai(x);}return;}
     if(x&&e.target.closest("[data-spshare]")){const url=ssShareUrl(x);const text=(x.kind==="text"?x.txt:x.cap||"")+"\n"+L("Shree Mamadev Satsang","श्री मामादेव सत्संग","શ્રી મામાદેવ સત્સંગ");
       if(navigator.share){try{await navigator.share({title:"Shree Mamadev Satsang",text,url});}catch(err){}}else window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank");return;}
     if(x&&e.target.closest("[data-spsave]")){const cur=card.querySelector("[data-car]");const im=ssImgs(x);const i=cur?Math.round(cur.scrollLeft/cur.clientWidth):0;const a=document.createElement("a");a.href=blobU(im[i]||im[0]);a.download="darshan-"+new Date(x.at||Date.now()).toISOString().slice(0,10)+".jpg";document.body.appendChild(a);a.click();a.remove();return;}
@@ -5313,7 +5384,7 @@ function rlRender(force){const F=document.getElementById("rlFeed");if(!F||!RL.on
     const sound=(x.kind==="yt"||x.kind==="mp4"||x.kind==="vid")?`<button type="button" data-rlsnd aria-label="${L("Sound","आवाज़","અવાજ")}">${RL.snd?"🔊":"🔇"}</button>`:"";
     return `<section class="rl-it" data-rl="${esc(x.id)}" data-i="${i}"><div class="rl-card">${media}<div class="rl-shade"></div>
       <div class="rl-info"><span class="rl-day">${x.kind==="ig"?"Instagram · ":x.auto?"YouTube · ":""}${rlDay(x.at)}${x.auto&&x.views?" · "+ytViews(x.views):""}${x.likes?" · ❤ "+num(x.likes):""}</span>${cap?`<p>${cap}</p>`:""}</div>
-      <div class="rl-act"><button type="button" data-rlike class="${liked?"on":""}" aria-label="${L("Jai","जय","જય")}">❤</button><small>${L("Jai","जय","જય")}</small>${sound}<button type="button" data-story="post:${esc(x.id)}" class="rl-stb" aria-label="Instagram story">${IG_ICON}</button><small>${L("Story","स्टोरी","સ્ટોરી")}</small><button type="button" data-rlshare aria-label="${L("Share","शेयर करें","શેર કરો")}">➦</button><small>${L("Share","शेयर","શેર")}</small>${photo?`<button type="button" data-rlsave aria-label="${L("Save photo","फ़ोटो सेव करें","ફોટો સેવ કરો")}">⬇</button>`:""}</div>
+      <div class="rl-act"><button type="button" data-rlike class="${liked?"on":""}" aria-label="${L("Jai","जय","જય")}">❤</button><small>${L("Jai","जय","જય")} <span data-jaiid="${esc(x.id)}" data-j0="${+x.jai||0}">${pmTxt(x.id,"jai",+x.jai||0)}</span></small><button type="button" data-cmopen="${esc(x.id)}" aria-label="${L("Comment","टिप्पणी","કોમેન્ટ")}">💬</button><small>${L("Comment","टिप्पणी","કોમેન્ટ")} <span data-cmn="${esc(x.id)}">${pmTxt(x.id,"cm")}</span></small>${sound}<button type="button" data-story="post:${esc(x.id)}" class="rl-stb" aria-label="Instagram story">${IG_ICON}</button><small>${L("Story","स्टोरी","સ્ટોરી")}</small><button type="button" data-rlshare aria-label="${L("Share","शेयर करें","શેર કરો")}">➦</button><small>${L("Share","शेयर","શેર")}</small>${photo?`<button type="button" data-rlsave aria-label="${L("Save photo","फ़ोटो सेव करें","ફોટો સેવ કરો")}">⬇</button>`:""}</div>
       <div class="rl-heart" aria-hidden="true">❤</div></div></section>`;}).join("");
   RL.cur=-1;if(RL.obs)RL.obs.disconnect();
   RL.obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)rlActivate(+e.target.dataset.i);});},{root:F,threshold:[.6]});
@@ -5328,11 +5399,11 @@ function rlActivate(i){const F=document.getElementById("rlFeed");if(!F||i===RL.c
   const v=el.querySelector("video");if(v&&RL.on){const go=()=>{v.muted=!RL.snd;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});};if(x.kind==="vid"&&!v.getAttribute("src"))vidURL(x).then(u=>{if(RL.cur===i&&u){v.src=u;go();}});else go();}
   try{history.replaceState(null,"","#reels-"+encodeURIComponent(x.id));}catch(e){}
   rlTop();}
-function rlLike(el,force){const id=el.dataset.rl;const b=el.querySelector("[data-rlike]");const on=force?true:!RL.liked[id];if(on)RL.liked[id]=1;else delete RL.liked[id];b.classList.toggle("on",on);
+function rlLike(el,force){const id=el.dataset.rl;const b=el.querySelector("[data-rlike]");const on=force?true:!RL.liked[id];if(on)pmJai(id);if(on)RL.liked[id]=1;else delete RL.liked[id];b.classList.toggle("on",on);
   try{localStorage.setItem("jg-rl-like",JSON.stringify(RL.liked));}catch(e){}if(on){const h=el.querySelector(".rl-heart");h.classList.remove("go");void h.offsetWidth;h.classList.add("go");}}
 function rlEnter(){const was=RL.on;RL.on=location.hash.startsWith("#reels-");const W=document.getElementById("rlWrap");
   if(!RL.on){if(was){const F=document.getElementById("rlFeed");if(F)rlStop(F.children[RL.cur]);RL.cur=-1;RL.key="";if(F)F.innerHTML="";W.hidden=true;document.documentElement.classList.remove("rl-lock");}return;}
-  if(!was){W.hidden=false;document.documentElement.classList.add("rl-lock");requestAnimationFrame(()=>{rlSize();rlRender(true);});}}
+  pmStart();if(!was){W.hidden=false;document.documentElement.classList.add("rl-lock");requestAnimationFrame(()=>{rlSize();rlRender(true);});}}
 function rlClose(){try{history.replaceState(null,"","#reels");}catch(e){}rlEnter();ytRoute();}
 (function(){const F=document.getElementById("rlFeed");if(!F)return;
   addEventListener("hashchange",()=>{if(location.hash.startsWith("#reels-")&&RL.on)return;rlEnter();});setTimeout(rlEnter,0);
