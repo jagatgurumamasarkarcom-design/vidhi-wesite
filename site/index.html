@@ -2141,6 +2141,67 @@ footer{background:#2a1a12;border-radius:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,
 .nav .more-b{color:#32241b}
 #view-reels.page{margin:0 clamp(8px,1.6vw,22px) 20px;border-radius:clamp(22px,2.6vw,36px);overflow:clip;min-height:0;box-shadow:0 40px 70px -46px rgba(60,20,5,.75)}
 .pro-hero h1 em,.pro-hero h1 em *{background:none;color:#e37d30;-webkit-text-fill-color:#e37d30}
+
+/* ===== home in the Kashi Archan style ===== */
+.ka-sec{width:100vw;margin-left:calc(50% - 50vw);padding-block:clamp(44px,6vw,84px)}
+.ka-wh{background:#fff}
+.ka-c{text-align:center}
+.ka-om{display:inline-block;padding:6px 16px;border-radius:999px;background:#fdeee2;border:1px solid #f6d2b6;color:#c4602a;font-weight:600;font-size:14px;margin-bottom:12px}
+.ka-h{font-family:var(--font-head);font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.15;color:#32241b;margin:0 0 8px}
+.ka-h em{font-style:normal;color:#e37d30}
+.ka-p{color:#7d6a5c;line-height:1.75;margin:10px 0 16px;max-width:62ch}
+.ka-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;background:linear-gradient(135deg,#e37d30,#f39c5a);color:#fff;font-weight:700;box-shadow:0 12px 26px -14px rgba(227,125,48,.95);margin-top:22px}
+.ka-btn.o{background:#fff;color:#c4602a;border:1.5px solid #f0b48a;box-shadow:none}
+.ka-rib{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(90deg,#e37d30,#f39c5a);color:#fff;overflow:hidden;white-space:nowrap;padding-block:14px;font-weight:700;font-size:15px}
+.ka-rib>div{display:inline-flex;gap:44px;animation:kar 40s linear infinite;padding-left:44px}
+@keyframes kar{to{transform:translateX(-50%)}}
+.ka-ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ka-col{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,1fr);gap:12px;aspect-ratio:1.15;transform-style:preserve-3d;transition:transform .2s ease-out}
+.ka-col img{width:100%;height:100%;object-fit:cover;border-radius:20px;box-shadow:0 24px 40px -28px rgba(60,20,5,.8)}
+.ka-col img.b{grid-row:1/4}
+.ka-ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ka-ul li{position:relative;padding-left:34px;color:#5b4a3f;line-height:1.6}
+.ka-ul li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#e37d30,#f39c5a);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.ka-evs{display:grid;gap:20px;margin-top:30px}
+.ka-ev{position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;background:#fff;border:1px solid #efe3d6;border-radius:24px;padding:14px;box-shadow:0 24px 44px -36px rgba(60,20,5,.85);transform-style:preserve-3d;transition:transform .2s ease-out}
+.ka-ev img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.ka-ev .tx{padding:6px 110px 6px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ka-ev .tx b{font-family:var(--font-head);font-size:20px;color:#32241b;line-height:1.3}
+.ka-ev .tx p{color:#7d6a5c;font-size:15px;line-height:1.6}
+.ka-ev .tx small{color:#c4602a;font-weight:600}
+.ka-ev .tx .ka-btn{align-self:flex-start;min-height:38px;padding:0 18px;margin-top:6px;font-size:14px}
+.ka-ev .dt{position:absolute;right:16px;top:16px;width:86px;padding:10px 4px;border-radius:16px;background:linear-gradient(135deg,#e37d30,#f39c5a);color:#fff;text-align:center;font-style:normal;font-weight:700;font-size:13px;line-height:1.2;box-shadow:0 14px 26px -14px rgba(227,125,48,.95)}
+.ka-ev .dt b{display:block;font-size:28px;line-height:1}
+.ka-car{position:relative;margin-top:30px}
+.ka-pjs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;scrollbar-width:none}
+.ka-pjs::-webkit-scrollbar{display:none}
+.ka-pj{position:relative;flex:none;width:min(280px,72vw);aspect-ratio:1;border-radius:22px;overflow:hidden;scroll-snap-align:start;box-shadow:0 24px 40px -30px rgba(60,20,5,.9)}
+.ka-pj img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ka-pj:hover img{transform:scale(1.07)}
+.ka-pj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(30,10,4,.85))}
+.ka-pj b{position:absolute;left:16px;right:64px;bottom:18px;color:#fff;font-weight:700;font-size:18px;z-index:1}
+.ka-pj i{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#e37d30,#f39c5a);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;z-index:1}
+.ka-nav{position:absolute;top:calc(50% - 30px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#e37d30;font-size:26px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(60,20,5,.6)}
+.ka-nav.p{left:-8px}.ka-nav.n{right:-8px}
+.ka-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.ka-st>div{background:#fff;border:1px solid #efe3d6;border-radius:24px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 24px 44px -36px rgba(60,20,5,.85);transform-style:preserve-3d;transition:transform .2s ease-out}
+.ka-st i{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:30px;background:linear-gradient(135deg,#e37d30,#f39c5a);box-shadow:0 0 0 10px #fdeee2,0 18px 30px -16px rgba(227,125,48,.9)}
+.ka-st small{margin-top:14px;padding:3px 14px;border-radius:999px;background:#fdeee2;color:#c4602a;font-weight:800}
+.ka-st b{font-family:var(--font-head);font-size:20px;color:#32241b}
+.ka-st p{color:#7d6a5c;font-size:15px;line-height:1.6}
+.ka-vd{position:relative;flex:none;width:min(220px,58vw);aspect-ratio:9/14;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#2a1a12;box-shadow:0 24px 40px -30px rgba(60,20,5,.9)}
+.ka-vd img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+.ka-vd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(30,10,4,.9))}
+.ka-vd em{position:absolute;right:10px;top:10px;z-index:1;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#e37d30;padding:3px 10px;border-radius:999px}
+.ka-vd i{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;width:56px;height:56px;border-radius:50%;background:rgba(227,125,48,.95);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 0 0 8px rgba(255,255,255,.25)}
+.ka-vd b{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;color:#fff;font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ka-help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.ka-hb{background:#fff;border:1px solid #efe3d6;border-radius:24px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 24px 44px -36px rgba(60,20,5,.85);transform-style:preserve-3d;transition:transform .2s ease-out}
+.ka-hb i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;background:#fdeee2}
+.ka-hb small{color:#c4602a;font-weight:800}
+.ka-hb b{color:#32241b;font-size:16px;overflow-wrap:anywhere}
+@media (max-width:900px){.ka-ag{grid-template-columns:1fr}.ka-ev{grid-template-columns:1fr}.ka-ev img{aspect-ratio:16/9}.ka-ev .tx{padding:4px 6px 8px}.ka-st,.ka-help{grid-template-columns:1fr}.ka-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.ka-rib>div{animation:none}}
 </style>
 </head>
 <body>
@@ -2228,10 +2289,12 @@ footer{background:#2a1a12;border-radius:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,
     <section class="pro-stats"><div class="pro-in pro-sg">
       <div><b data-p="s1n">3</b><span data-p="s1">dhams</span></div><div><b data-p="s2n">12</b><span data-p="s2">sevas of the trust</span></div><div><b data-p="s3n">5</b><span data-p="s3">Civil Hospitals with daily annaseva</span></div><div><b data-p="s4n">14</b><span data-p="s4">kinds of yagna</span></div>
     </div></section>
+    <div id="kaTop"></div>
     <section class="pro-path"><div class="pro-in">
       <div class="pro-c"><span class="pro-k" data-p="pk">Everything on the website</span><h2 data-p="ph">What would you like to do?</h2></div>
       <div class="pro-pg"><a class="pro-pc" href="#darshan"><i>द</i><b data-p="p_d1"></b><span data-p="p_d2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#reels"><i>स</i><b data-p="p_s1"></b><span data-p="p_s2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#yagna"><i>य</i><b data-p="p_y1"></b><span data-p="p_y2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#events"><i>उ</i><b data-p="p_e1"></b><span data-p="p_e2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#donation"><i>से</i><b data-p="p_n1"></b><span data-p="p_n2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#dukh"><i>दु</i><b data-p="p_k1"></b><span data-p="p_k2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#dhyan"><i>ध</i><b data-p="p_m1"></b><span data-p="p_m2"></span><em data-p="pgo"></em></a><a class="pro-pc" href="#shop"><i>भं</i><b data-p="p_b1"></b><span data-p="p_b2"></span><em data-p="pgo"></em></a></div>
     </div></section>
+    <div id="kaMid"></div>
     <div class="mantra" aria-hidden="true"><div class="mantra-in">ॐ नमः शिवाय · जय श्री मामादेव · हर हर महादेव · जय श्री वीरभद्र · ॐ नमः शिवाय · जय श्री मामादेव · हर हर महादेव · जय श्री वीरभद्र · </div></div>
 
     <section class="hsec hnoab" id="noAndh"><div class="hin">
@@ -2323,10 +2386,12 @@ footer{background:#2a1a12;border-radius:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,
         <a class="hn" href="#dukh"><span>🙏</span><b><span data-t="hn9">Dukh nivaran</span></b><p><span data-t="hn10">Tell Jagatguru what weighs on your heart.</span></p></a>
       </div>
     </div></section>
+    <div id="kaVid"></div>
     <section class="pro-faq"><div class="pro-in">
       <div class="pro-c"><span class="pro-k" data-p="fk">Questions</span><h2 data-p="fh">Frequently asked questions</h2></div>
       <div class="pro-fq"><details><summary data-p="f1q"></summary><p data-p="f1a"></p></details><details><summary data-p="f2q"></summary><p data-p="f2a"></p></details><details><summary data-p="f3q"></summary><p data-p="f3a"></p></details><details><summary data-p="f4q"></summary><p data-p="f4a"></p></details><details><summary data-p="f5q"></summary><p data-p="f5a"></p></details><details><summary data-p="f6q"></summary><p data-p="f6a"></p></details></div>
     </div></section>
+    <div id="kaHelp"></div>
     <section class="hsec hcta"><div class="hin">
       <div class="diya-row" aria-hidden="true"><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span><span class="diya-s"><i></i></span></div>
       <h1 class="hcenter"><span data-t="c1">Come, join the seva</span></h1>
@@ -3100,8 +3165,53 @@ applyStatic();
   const st=document.getElementById("pro3d"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(st&&!rm){const hero=st.closest(".pro-hero");hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();st.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*16).toFixed(2)+"deg");st.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5)*12).toFixed(2)+"deg");},{passive:true});
     hero.addEventListener("pointerleave",()=>{st.style.setProperty("--ry","-8deg");st.style.setProperty("--rx","4deg");});}
-  if(!rm&&matchMedia("(hover:hover)").matches){const SEL=".pro-pc,.pro-sg>div,.ycard,.seva4 .s";let cur=null;
+  if(!rm&&matchMedia("(hover:hover)").matches){const SEL=".pro-pc,.pro-sg>div,.ycard,.seva4 .s,.ka-col,.ka-ev,.ka-st>div,.ka-hb";let cur=null;
     document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest(SEL);if(cur&&cur!==el){cur.style.transform="";cur=null;}if(!el)return;cur=el;const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*11).toFixed(2)}deg) translateZ(8px)`;},{passive:true});}
+})();
+/* home sections in the Kashi Archan style: ribbon, about, events, pujas, steps, videos, help */
+(function(){
+  const om=()=>`<span class="ka-om">ॐ ${L("Om Namah Shivaya","नमः शिवाय","નમઃ શિવાય")}</span>`;
+  const head=(en,hi,gu)=>`${om()}<h2 class="ka-h">${L(en,hi,gu)}</h2>`;
+  const EVIMG={"trimbak-abhishek":"img/darshan-mamadev.jpg","kumbh-haridwar":"img/hero.jpg","kumbh-nashik":"img/maha-aarti-2.jpg","kumbh-ujjain":"img/yagna-hero.jpg"};
+  function top(){const T=document.getElementById("kaTop");if(!T)return;
+    const rib=[L("3 dhams","3 धाम","૩ ધામ"),L("12 sevas of the trust","ट्रस्ट की 12 सेवाएँ","ટ્રસ્ટની ૧૨ સેવા"),L("Daily annaseva at 5 Civil Hospitals","5 सिविल हॉस्पिटल में रोज़ अन्नसेवा","૫ સિવિલ હૉસ્પિટલમાં રોજ અન્નસેવા"),L("14 kinds of yagna","14 प्रकार के यज्ञ","૧૪ પ્રકારના યજ્ઞ"),L("Maha aarti every Thursday","हर गुरुवार महा आरती","દર ગુરુવારે મહા આરતી"),L("100+ widowed sisters every month","हर महीने 100+ विधवा बहनें","દર મહિને ૧૦૦+ વિધવા બહેનો"),L("Sweaters for 200+ children","200+ बच्चों को स्वेटर","૨૦૦+ બાળકોને સ્વેટર")].map(t=>`<span>🔱 ${num(t)}</span>`).join("");
+    const t0=new Date();t0.setHours(0,0,0,0);
+    const evs=(typeof EVENTS!=="undefined"?EVENTS:[]).filter(e=>new Date(e.end||e.date)>=t0).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,3);
+    T.innerHTML=`<div class="ka-rib" aria-hidden="true"><div>${rib}${rib}</div></div>
+    <section class="ka-sec ka-about"><div class="pro-in ka-ag">
+      <div class="ka-col"><img class="b" src="img/about-us-1.jpg" alt=""><img src="img/darshan-mamadev.jpg" alt=""><img src="img/maha-aarti-2.jpg" alt=""><img src="img/prasad.jpg" alt=""></div>
+      <div>${head("About <em>Shree Mamadev Trust</em>","<em>श्री मामादेव ट्रस्ट</em> के बारे में","<em>શ્રી મામાદેવ ટ્રસ્ટ</em> વિશે")}
+        <p class="ka-p">${L("Shree Mamadev Education and Charitable Trust brings devotees the blessings of Shri Khijdawala Mamadev through darshan, yagna, pooja and seva, at Shri Mamadev Tapobhumi Tirthdham in Bhayla and across Bharat.","श्री मामादेव एजुकेशन एंड चैरिटेबल ट्रस्ट भायला के श्री मामादेव तपोभूमि तीर्थधाम और पूरे भारत में दर्शन, यज्ञ, पूजा और सेवा से भक्तों तक श्री खिजड़ावाले मामादेव के आशीर्वाद पहुँचाता है।","શ્રી મામાદેવ એજ્યુકેશન એન્ડ ચેરિટેબલ ટ્રસ્ટ ભાયલાના શ્રી મામાદેવ તપોભૂમિ તીર્થધામ અને આખા ભારતમાં દર્શન, યજ્ઞ, પૂજા અને સેવા દ્વારા ભક્તો સુધી શ્રી ખીજડાવાળા મામાદેવના આશીર્વાદ પહોંચાડે છે.")}</p>
+        <ul class="ka-ul">${[[ "Guided by Jagatguru Mama Sarkar, Shri Shri 1008 Acharya Jagatguru Virbhadra Nandgiri Maharaj","जगतगुरु मामा सरकार, श्री श्री 1008 आचार्य जगतगुरु वीरभद्र नंदगिरि महाराज के मार्गदर्शन में","જગતગુરુ મામા સરકાર, શ્રી શ્રી ૧૦૦૮ આચાર્ય જગતગુરુ વીરભદ્ર નંદગિરિ મહારાજના માર્ગદર્શનમાં"],
+          ["Yagna and pooja with full vidhi by the pandits of Tapobhumi","तपोभूमि के पंडितों द्वारा पूर्ण विधि से यज्ञ और पूजा","તપોભૂમિના પંડિતો દ્વારા પૂર્ણ વિધિથી યજ્ઞ અને પૂજા"],
+          ["Daily annaseva at 5 Civil Hospitals, monthly seva for 100+ widowed sisters, sweaters for 200+ children","5 सिविल हॉस्पिटल में रोज़ अन्नसेवा, हर महीने 100+ विधवा बहनों की सेवा, 200+ बच्चों को स्वेटर","૫ સિવિલ હૉસ્પિટલમાં રોજ અન્નસેવા, દર મહિને ૧૦૦+ વિધવા બહેનોની સેવા, ૨૦૦+ બાળકોને સ્વેટર"],
+          ["No offerings, no fees, no blind faith: seva with a pure heart","न भेंट, न फ़ीस, न अंधश्रद्धा: शुद्ध मन से सेवा","ન ભેટ, ન ફી, ન અંધશ્રદ્ધા: શુદ્ધ મનથી સેવા"]].map(x=>`<li>${L(x[0],x[1],x[2])}</li>`).join("")}</ul>
+        <a class="ka-btn o" href="#about-us">${L("Read more","और पढ़ें","વધુ વાંચો")} →</a></div>
+    </div></section>
+    ${evs.length?`<section class="ka-sec"><div class="pro-in"><div class="ka-c">${head("Events with <em>Jagatguru</em>","<em>जगतगुरु</em> के साथ कार्यक्रम","<em>જગતગુરુ</em> સાથે કાર્યક્રમ")}</div>
+      <div class="ka-evs">${evs.map(e=>{const d=new Date(e.date);return `<a class="ka-ev" href="#event-${esc(e.id)}"><img src="${EVIMG[e.id]||"img/maha-aarti-2.jpg"}" alt=""><div class="tx"><b>${esc(L(...e.title))}</b><p>${esc(L(...e.d)).slice(0,170)}…</p><small>📍 ${esc(L(...e.place))}${e.span?` · 📅 ${esc(L(...e.span))}`:""}</small><span class="ka-btn">${L("Join now","जुड़ें","જોડાઓ")}</span></div><i class="dt"><b>${num(d.getDate())}</b>${d.toLocaleDateString(LOC(),{month:"short"})} ${num(d.getFullYear())}</i></a>`;}).join("")}</div>
+      <div class="ka-c"><a class="ka-btn" href="#events">${L("View all events","सभी कार्यक्रम देखें","બધા કાર્યક્રમ જુઓ")} →</a></div></div></section>`:""}`;}
+  function mid(){const M=document.getElementById("kaMid");if(!M)return;
+    const ys=(typeof YG!=="undefined"?YG:[]);
+    M.innerHTML=`<section class="ka-sec ka-wh"><div class="pro-in"><div class="ka-c">${head("Our <em>Yagnas</em>","हमारे <em>यज्ञ</em>","અમારા <em>યજ્ઞ</em>")}</div>
+      <div class="ka-car"><button type="button" class="ka-nav p" data-kanav="-1" aria-label="previous">‹</button><div class="ka-pjs" id="kaPjs">${ys.map(y=>`<a class="ka-pj" href="#yagna-${esc(y.id)}"><img src="img/${esc(y.img)}.jpg" alt="" loading="lazy"><b>${esc(L(...y.name))}</b><i>→</i></a>`).join("")}</div><button type="button" class="ka-nav n" data-kanav="1" aria-label="next">›</button></div></div></section>
+    <section class="ka-sec"><div class="pro-in"><div class="ka-c">${head("Book your yagna in <em>3 easy steps</em>","<em>3 आसान कदमों</em> में यज्ञ बुक करें","<em>૩ સરળ પગલાંમાં</em> યજ્ઞ બુક કરો")}</div>
+      <div class="ka-st">${[["🙏",L("Choose your yagna","अपना यज्ञ चुनें","તમારો યજ્ઞ પસંદ કરો"),L("Choose from 14 yagnas, and where: at the ashram, at your home, or in your name with video.","14 यज्ञों में से चुनें, और कहाँ: आश्रम में, आपके घर पर, या आपके नाम से वीडियो के साथ।","૧૪ યજ્ઞમાંથી પસંદ કરો, અને ક્યાં: આશ્રમમાં, તમારા ઘરે, અથવા તમારા નામે વીડિયો સાથે.")],
+        ["✍️",L("Fill in your details","अपनी जानकारी भरें","તમારી વિગત ભરો"),L("Names and gotra of the family are spoken in the sankalp.","परिवार के नाम और गोत्र संकल्प में बोले जाते हैं।","પરિવારના નામ અને ગોત્ર સંકલ્પમાં બોલાય છે.")],
+        ["📲",L("Confirm on WhatsApp","WhatsApp पर पक्का करें","WhatsApp પર પાકું કરો"),L("The trust confirms the date on WhatsApp 97378 77477. Photos and video of the yagna come to you there.","ट्रस्ट WhatsApp 97378 77477 पर तारीख पक्की करता है। यज्ञ के फ़ोटो और वीडियो वहीं आते हैं।","ટ્રસ્ટ WhatsApp 97378 77477 પર તારીખ પાકી કરે છે. યજ્ઞના ફોટો અને વીડિયો ત્યાં જ આવે છે.")]].map((s,i)=>`<div><i>${s[0]}</i><small>${num("0"+(i+1))}</small><b>${s[1]}</b><p>${s[2]}</p></div>`).join("")}</div>
+      <div class="ka-c"><a class="ka-btn" href="#yagna">${L("Book a yagna","यज्ञ बुक करें","યજ્ઞ બુક કરો")} →</a></div></div></section>`;}
+  function vid(){const V=document.getElementById("kaVid");if(!V)return;const vs=(YT.videos||[]).filter(v=>v.s).slice(0,10);
+    if(!vs.length){V.innerHTML="";return;}
+    V.innerHTML=`<section class="ka-sec ka-wh"><div class="pro-in"><div class="ka-c">${head("Watch <em>Satsang</em>","<em>सत्संग</em> देखें","<em>સત્સંગ</em> જુઓ")}</div>
+      <div class="ka-car"><button type="button" class="ka-nav p" data-kanav="-1" aria-label="previous">‹</button><div class="ka-pjs ka-vds">${vs.map(v=>`<a class="ka-vd" href="#watch-${esc(v.id)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><em>SHORT</em><i>▶</i><b>${esc(v.t)}</b></a>`).join("")}</div><button type="button" class="ka-nav n" data-kanav="1" aria-label="next">›</button></div>
+      <div class="ka-c"><a class="ka-btn o" href="#reels">${L("All videos","सभी वीडियो","બધા વીડિયો")} →</a></div></div></section>`;}
+  function help(){const H=document.getElementById("kaHelp");if(!H)return;
+    H.innerHTML=`<section class="ka-sec"><div class="pro-in"><div class="ka-c">${head("We are ready to <em>help</em>","हम <em>मदद</em> के लिए तैयार हैं","અમે <em>મદદ</em> માટે તૈયાર છીએ")}</div>
+      <div class="ka-help"><a class="ka-hb" href="https://wa.me/919737877477" target="_blank" rel="noopener"><i>📞</i><small>WhatsApp</small><b>97378 77477</b></a><div class="ka-hb"><i>✉️</i><small>${L("Email","ईमेल","ઇમેઇલ")}</small><b>jagatgurumamasarkar@gmail.com</b></div><div class="ka-hb"><i>🛕</i><small>${L("Ashram","आश्रम","આશ્રમ")}</small><b>${L("Bhayla, between Bavla and Bagodara, Gujarat","भायला, बावला और बगोदरा के बीच, गुजरात","ભાયલા, બાવળા અને બગોદરા વચ્ચે, ગુજરાત")}</b></div></div></div></section>`;}
+  function all(){top();mid();vid();help();}
+  setTimeout(()=>{all();langHooks.push(all);
+    if(!YT.ok){try{ytLoad();}catch(e){}let n=0;const iv=setInterval(()=>{if(YT.ok||++n>40){clearInterval(iv);vid();}},500);}},0);
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-kanav]");if(!b)return;const r=b.parentElement.querySelector(".ka-pjs");r.scrollBy({left:r.clientWidth*.8*(+b.dataset.kanav),behavior:"smooth"});});
 })();
 
 /* old yagna grid replaced by the yagna page script */
