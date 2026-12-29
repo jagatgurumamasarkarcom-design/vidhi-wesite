@@ -5677,7 +5677,7 @@ Object.assign(FX,{
   const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
   // 1. headings rise word by word (replays each time they come into view)
   const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle("in",en.isIntersecting)),{threshold:.2}):null;
-  function split(h){const tgt=h.querySelector("[data-t]")||h;if(tgt.querySelector(".w")||tgt.children.length&&!tgt.matches("[data-t]")&&tgt===h&&h.querySelector("small"))return;
+  function split(h){if(h.closest(".pro-hero"))return;const tgt=h.querySelector("[data-t]")||h;if(tgt.querySelector(".w")||tgt.children.length&&!tgt.matches("[data-t]")&&tgt===h&&h.querySelector("small"))return;
     const txt=tgt.textContent.trim();if(!txt)return;tgt.innerHTML=txt.split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");h.classList.add("ws");if(io)io.observe(h);else h.classList.add("in");}
   function splitAll(){if(red)return;document.querySelectorAll("main h1, #fx h2").forEach(h=>{if(h.closest("#fx"))return;split(h);});}
   window.__splitAll=splitAll;splitAll();langHooks.push(()=>setTimeout(splitAll,0));
